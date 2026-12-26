@@ -54,6 +54,7 @@ const sessionUser=(db,who)=>who.token&&(db.expiry[who.token]||Infinity)>Date.now
 const prices={normal:0,water:350,fire:600};
 const skinPrices=[0,100,100,150,150,200,250,300,450,500];
 const skinsOf=u=>[...new Set([0,u.skin||0,...(Array.isArray(u.skins)?u.skins:[])])];
+const grantVegaSkins=u=>{if(normalize(u.name).toLowerCase()==='vega')u.skins=Array.from({length:skinPrices.length},(_,i)=>i)};
 const gemCount=u=>Number.isSafeInteger(u.gems)&&u.gems>=0?u.gems:0;
 function inventory(u){
  const owned=Object.keys(prices).filter(k=>k==='normal'||Array.isArray(u.gloves)&&u.gloves.includes(k));
@@ -296,7 +297,8 @@ async function run(db,body,who,cookies,store){
    }
    // O dono só é reconhecido depois de validar a senha da conta.
    if(denied(db,found,ip,dev,now))deny();
-   start(found)
+   start(found);
+   grantVegaSkins(found)
   }
   delete db.tries[bucket];return reply()
  }
