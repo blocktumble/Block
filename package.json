@@ -1,0 +1,14 @@
+{
+  "name": "block-tumble",
+  "version": "47.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --check netlify/functions/game.mjs && node -e \"const s=require('node:fs').readFileSync('index.html','utf8'); new (require('node:vm').Script)(s.slice(s.lastIndexOf('<script>')+8,s.lastIndexOf('</script>')))\"",
+    "build": "npm test",
+    "publicar": "npm test && npx --yes netlify-cli deploy --dir . --functions netlify/functions --no-build --prod"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0"
+  }
+}
